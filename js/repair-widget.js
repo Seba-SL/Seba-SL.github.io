@@ -123,8 +123,8 @@
                             required
                         >
                             <option value="">Seleccionar equipo</option>
-                            <option value="PC de escritorio">
-                                PC de escritorio
+                            <option value="Celular">
+                                Celular
                             </option>
                             <option value="Notebook">
                                 Notebook
@@ -132,11 +132,11 @@
                             <option value="Placa electrónica">
                                 Placa electrónica
                             </option>
-                            <option value="Electrodoméstico">
-                                Electrodoméstico
-                            </option>
                             <option value="Dispositivo electrónico">
                                 Dispositivo electrónico
+                            </option>
+                            <option value="Electrodoméstico">
+                                Electrodoméstico
                             </option>
                             <option value="Otro">
                                 Otro
@@ -163,9 +163,6 @@
                             </option>
                             <option value="Mantenimiento">
                                 Mantenimiento
-                            </option>
-                            <option value="Asesoramiento técnico">
-                                Asesoramiento técnico
                             </option>
                             <option value="Otro">
                                 Otro
