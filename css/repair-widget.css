@@ -1,0 +1,436 @@
+
+/*
+ * Repair Widget - Sebastián Lazo
+ * Estilos independientes del portafolio.
+ */
+
+/* ==========================================
+   CONTENEDOR GENERAL
+========================================== */
+
+#repair-widget {
+    --repair-primary: #00a884;
+    --repair-primary-hover: #008f70;
+    --repair-dark: #17212b;
+    --repair-text: #343a40;
+    --repair-muted: #6c757d;
+    --repair-border: #e5e9ed;
+
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9999;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+
+    box-sizing: border-box;
+}
+
+#repair-widget *,
+#repair-widget *::before,
+#repair-widget *::after {
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   BOTÓN FLOTANTE
+========================================== */
+
+#repair-widget .repair-toggle {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+
+    height: 58px;
+    padding: 0 20px;
+
+    border: none;
+    border-radius: 50px;
+
+    background: var(--repair-dark);
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+#repair-widget .repair-toggle:hover {
+    background: var(--repair-primary);
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+#repair-widget .repair-toggle:focus-visible {
+    outline: 3px solid var(--repair-primary);
+    outline-offset: 4px;
+}
+
+#repair-widget .repair-toggle i {
+    font-size: 20px;
+}
+
+#repair-widget .repair-icon-close {
+    display: none;
+}
+
+#repair-widget .repair-toggle.active .repair-icon-open {
+    display: none;
+}
+
+#repair-widget .repair-toggle.active .repair-icon-close {
+    display: inline-block;
+}
+
+/* ==========================================
+   PANEL
+========================================== */
+
+#repair-widget .repair-panel {
+    position: absolute;
+    right: 0;
+    bottom: 75px;
+
+    width: 370px;
+    max-width: calc(100vw - 30px);
+
+    max-height: calc(100vh - 115px);
+    overflow-y: auto;
+
+    background: #ffffff;
+
+    border-radius: 15px;
+    border: 1px solid var(--repair-border);
+
+    box-shadow: 0 10px 45px rgba(0, 0, 0, 0.20);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(15px) scale(0.97);
+    transform-origin: bottom right;
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease;
+}
+
+#repair-widget .repair-panel.active {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0) scale(1);
+}
+
+/* ==========================================
+   CABECERA
+========================================== */
+
+#repair-widget .repair-header {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 19px;
+
+    background: var(--repair-dark);
+    color: #ffffff;
+
+    border-radius: 14px 14px 0 0;
+}
+
+#repair-widget .repair-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 43px;
+    height: 43px;
+
+    border-radius: 12px;
+
+    background: rgba(0, 168, 132, 0.18);
+    color: #28d9ad;
+
+    font-size: 19px;
+}
+
+#repair-widget .repair-header-text {
+    flex: 1;
+    min-width: 0;
+}
+
+#repair-widget .repair-header h3 {
+    margin: 0 0 4px;
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#repair-widget .repair-header p {
+    margin: 0;
+
+    color: #bdc8d2;
+
+    font-size: 11px;
+}
+
+#repair-widget .repair-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+    color: #ffffff;
+
+    font-size: 17px;
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+#repair-widget .repair-close:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* ==========================================
+   CUERPO DEL FORMULARIO
+========================================== */
+
+#repair-widget .repair-body {
+    padding: 20px;
+}
+
+#repair-widget .repair-description {
+    margin: 0 0 18px;
+
+    color: var(--repair-muted);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   CAMPOS
+========================================== */
+
+#repair-widget .repair-field {
+    margin-bottom: 14px;
+}
+
+#repair-widget .repair-field label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: var(--repair-text);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#repair-widget .repair-field label span {
+    color: #dc3545;
+}
+
+#repair-widget .repair-field input,
+#repair-widget .repair-field select,
+#repair-widget .repair-field textarea {
+    display: block;
+
+    width: 100%;
+    min-height: 42px;
+
+    padding: 10px 12px;
+
+    border: 1px solid var(--repair-border);
+    border-radius: 7px;
+
+    background: #f9fafb;
+    color: var(--repair-text);
+
+    font-family: inherit;
+    font-size: 12px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+#repair-widget .repair-field textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+#repair-widget .repair-field input:focus,
+#repair-widget .repair-field select:focus,
+#repair-widget .repair-field textarea:focus {
+    border-color: var(--repair-primary);
+    background: #ffffff;
+
+    box-shadow: 0 0 0 3px rgba(0, 168, 132, 0.10);
+}
+
+#repair-widget .repair-field input::placeholder,
+#repair-widget .repair-field textarea::placeholder {
+    color: #14251F;
+}
+
+#repair-widget .repair-required {
+    margin: 0 0 12px;
+
+    color: var(--repair-muted);
+    font-size: 10px;
+}
+
+/* ==========================================
+   BOTÓN WHATSAPP
+========================================== */
+
+#repair-widget .repair-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    width: 100%;
+    min-height: 47px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: var(--repair-primary);
+    color: #14251F;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+#repair-widget .repair-submit:hover {
+    background: var(--repair-primary-hover);
+    transform: translateY(-2px);
+}
+
+#repair-widget .repair-submit:focus-visible {
+    outline: 3px solid rgba(0, 168, 132, 0.35);
+    outline-offset: 3px;
+}
+
+#repair-widget .repair-submit i {
+    font-size: 19px;
+}
+
+/* ==========================================
+   PIE
+========================================== */
+
+#repair-widget .repair-footer {
+    margin: 13px 0 0;
+
+    color: var(--repair-muted);
+
+    font-size: 10px;
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+#repair-widget .repair-panel::-webkit-scrollbar {
+    width: 5px;
+}
+
+#repair-widget .repair-panel::-webkit-scrollbar-thumb {
+    background: #14251F;
+    border-radius: 10px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 576px) {
+
+    #repair-widget {
+        right: 15px;
+        bottom: 15px;
+    }
+
+    #repair-widget .repair-toggle {
+        height: 54px;
+        padding: 0 17px;
+    }
+
+    #repair-widget .repair-panel {
+        position: fixed;
+
+        right: 10px;
+        bottom: 80px;
+        left: 10px;
+
+        width: auto;
+        max-width: none;
+
+        max-height: calc(100dvh - 100px);
+    }
+
+    #repair-widget .repair-body {
+        padding: 17px;
+    }
+}
+
+/* ==========================================
+   REDUCIR MOVIMIENTO
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #repair-widget *,
+    #repair-widget *::before,
+    #repair-widget *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
