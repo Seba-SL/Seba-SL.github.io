@@ -17,7 +17,7 @@
         // Formato internacional, sin +, espacios ni guiones.
         whatsappNumber: '5491133214183',
 
-        technicianName: 'Sebastián Lazo'
+        technicianName: 'Sebastián'
     };
 
     // Evitar duplicar el widget si se carga más de una vez.
@@ -297,7 +297,7 @@ Servicio solicitado: ${service}
 *DESCRIPCIÓN DEL PROBLEMA*
 ${problem}
 
-Enviado desde el portafolio web.
+Desde el portafolio web.
         `.trim();
 
         const whatsappURL =
